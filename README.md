@@ -104,6 +104,10 @@ php artisan serve
 composer run dev
 ```
 
+## Despliegue
+
+Ver [DEPLOYMENT.md](DEPLOYMENT.md) para los pasos de servidor, variables de producción, DNS y verificación online.
+
 ## Nota de alcance
 
 Esta maqueta valida navegación, captura de datos, filtros, búsquedas y flujo básico entre proyectos, requerimientos, solicitudes, compras, entregas y pendientes. Para una fase productiva se deben revisar roles, permisos, auditoría, reportes, importaciones, trazabilidad documental, respaldos y despliegue formal.
