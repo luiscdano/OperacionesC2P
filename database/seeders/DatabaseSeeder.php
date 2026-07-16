@@ -11,6 +11,7 @@ use App\Models\Project;
 use App\Models\PurchaseOrder;
 use App\Models\Request as MaterialRequest;
 use App\Models\Supplier;
+use App\Models\SystemAudit;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -289,5 +290,44 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Validar requerimientos antes de continuar compras.',
             ],
         );
+
+        $audit = SystemAudit::updateOrCreate(
+            ['title' => 'Auditoría general demo'],
+            [
+                'area' => 'operations',
+                'severity' => 'high',
+                'status' => 'in_progress',
+                'audited_by' => 'Control Interno Demo',
+                'audited_at' => now()->subDays(2)->toDateString(),
+                'due_date' => now()->addDays(10)->toDateString(),
+                'summary' => 'Revisión demo de controles operativos, datos maestros y seguimiento de pendientes.',
+                'recommendations' => 'Documentar responsables, cerrar pendientes vencidos y mantener evidencia de cambios relevantes.',
+            ],
+        );
+        $audit->items()->delete();
+        $audit->items()->createMany([
+            [
+                'check_name' => 'Pendientes críticos con responsable asignado',
+                'result' => 'observation',
+                'severity' => 'medium',
+                'evidence' => 'Existen pendientes críticos usados para la validación del dashboard.',
+                'corrective_action' => 'Confirmar responsables y fechas compromiso antes de presentación.',
+            ],
+            [
+                'check_name' => 'Datos maestros de suplidores activos',
+                'result' => 'ok',
+                'severity' => 'low',
+                'evidence' => 'Los suplidores demo tienen contacto, categoría y estado activo.',
+                'corrective_action' => 'Mantener revisión periódica de datos de contacto.',
+                'resolved_at' => now()->subDay()->toDateString(),
+            ],
+            [
+                'check_name' => 'Seguimiento de entregas parciales',
+                'result' => 'finding',
+                'severity' => 'high',
+                'evidence' => 'Hay una entrega parcial pendiente de completar en el flujo demo.',
+                'corrective_action' => 'Registrar próxima fecha de entrega y responsable de seguimiento.',
+            ],
+        ]);
     }
 }

@@ -96,6 +96,47 @@ class C2pOptions
         ];
     }
 
+    public static function auditArea(): array
+    {
+        return [
+            'access' => 'Accesos',
+            'data' => 'Datos',
+            'operations' => 'Operaciones',
+            'configuration' => 'Configuración',
+            'security' => 'Seguridad',
+        ];
+    }
+
+    public static function auditSeverity(): array
+    {
+        return [
+            'low' => 'Baja',
+            'medium' => 'Media',
+            'high' => 'Alta',
+            'critical' => 'Crítica',
+        ];
+    }
+
+    public static function auditStatus(): array
+    {
+        return [
+            'open' => 'Abierta',
+            'in_progress' => 'En proceso',
+            'resolved' => 'Resuelta',
+            'closed' => 'Cerrada',
+        ];
+    }
+
+    public static function auditResult(): array
+    {
+        return [
+            'ok' => 'Correcto',
+            'observation' => 'Observación',
+            'finding' => 'Hallazgo',
+            'critical' => 'Crítico',
+        ];
+    }
+
     public static function label(array $options, ?string $state): string
     {
         return $options[$state] ?? $state ?? '-';
@@ -104,10 +145,10 @@ class C2pOptions
     public static function statusColor(?string $state): string
     {
         return match ($state) {
-            'active', 'received', 'complete', 'completed' => 'success',
-            'pending', 'quoted', 'partial', 'paused' => 'warning',
+            'active', 'received', 'complete', 'completed', 'ok', 'resolved', 'closed' => 'success',
+            'pending', 'quoted', 'partial', 'paused', 'observation', 'open' => 'warning',
             'ordered', 'in_purchase', 'in_progress', 'approved' => 'info',
-            'urgent', 'cancelled' => 'danger',
+            'urgent', 'cancelled', 'critical', 'finding' => 'danger',
             default => 'gray',
         };
     }
@@ -115,7 +156,7 @@ class C2pOptions
     public static function priorityColor(?string $state): string
     {
         return match ($state) {
-            'urgent' => 'danger',
+            'urgent', 'critical' => 'danger',
             'high' => 'warning',
             'medium' => 'info',
             default => 'gray',
