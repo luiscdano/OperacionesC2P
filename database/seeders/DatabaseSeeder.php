@@ -9,6 +9,7 @@ use App\Models\MaterialRequirement;
 use App\Models\PendingTask;
 use App\Models\Project;
 use App\Models\PurchaseOrder;
+use App\Models\Quiz;
 use App\Models\Request as MaterialRequest;
 use App\Models\Supplier;
 use App\Models\User;
@@ -289,5 +290,42 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Validar requerimientos antes de continuar compras.',
             ],
         );
+
+        $quiz = Quiz::updateOrCreate(
+            ['title' => 'Diagnóstico de lógica básica'],
+            [
+                'subject_name' => 'Lógica de Programación',
+                'status' => 'published',
+                'duration_minutes' => 25,
+                'passing_score' => 70,
+                'published_at' => now()->subDays(3),
+                'description' => 'Quiz demo para validar preguntas y opciones.',
+            ],
+        );
+        $quiz->questions()->delete();
+
+        $firstQuestion = $quiz->questions()->create([
+            'prompt' => '¿Cuál estructura permite ejecutar una acción solo si se cumple una condición?',
+            'type' => 'single_choice',
+            'points' => 5,
+            'sort_order' => 1,
+            'explanation' => 'Las estructuras condicionales evalúan una expresión antes de ejecutar el bloque.',
+        ]);
+        $firstQuestion->options()->createMany([
+            ['option_text' => 'Condicional if', 'is_correct' => true, 'sort_order' => 1],
+            ['option_text' => 'Bucle infinito', 'is_correct' => false, 'sort_order' => 2],
+            ['option_text' => 'Variable constante', 'is_correct' => false, 'sort_order' => 3],
+        ]);
+
+        $secondQuestion = $quiz->questions()->create([
+            'prompt' => 'Un algoritmo debe tener pasos claros y finitos.',
+            'type' => 'true_false',
+            'points' => 5,
+            'sort_order' => 2,
+        ]);
+        $secondQuestion->options()->createMany([
+            ['option_text' => 'Verdadero', 'is_correct' => true, 'sort_order' => 1],
+            ['option_text' => 'Falso', 'is_correct' => false, 'sort_order' => 2],
+        ]);
     }
 }

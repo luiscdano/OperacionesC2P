@@ -96,6 +96,25 @@ class C2pOptions
         ];
     }
 
+    public static function quizStatus(): array
+    {
+        return [
+            'draft' => 'Borrador',
+            'published' => 'Publicado',
+            'archived' => 'Archivado',
+        ];
+    }
+
+    public static function quizQuestionType(): array
+    {
+        return [
+            'single_choice' => 'Selección única',
+            'multiple_choice' => 'Selección múltiple',
+            'true_false' => 'Verdadero / falso',
+            'open' => 'Respuesta abierta',
+        ];
+    }
+
     public static function label(array $options, ?string $state): string
     {
         return $options[$state] ?? $state ?? '-';
@@ -104,7 +123,7 @@ class C2pOptions
     public static function statusColor(?string $state): string
     {
         return match ($state) {
-            'active', 'received', 'complete', 'completed' => 'success',
+            'active', 'received', 'complete', 'completed', 'published' => 'success',
             'pending', 'quoted', 'partial', 'paused' => 'warning',
             'ordered', 'in_purchase', 'in_progress', 'approved' => 'info',
             'urgent', 'cancelled' => 'danger',
