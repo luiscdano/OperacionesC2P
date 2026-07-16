@@ -30,6 +30,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Administrador Demo',
                 'password' => Hash::make('OperacionesC2P2026!'),
+                'role' => 'admin',
+                'status' => 'active',
             ],
         );
 

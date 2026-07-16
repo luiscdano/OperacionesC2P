@@ -12,6 +12,16 @@ class C2pOptions
         ];
     }
 
+    public static function userRole(): array
+    {
+        return [
+            'admin' => 'Administrador',
+            'coordinator' => 'Coordinador',
+            'operator' => 'Operador',
+            'viewer' => 'Consulta',
+        ];
+    }
+
     public static function projectStatus(): array
     {
         return [
