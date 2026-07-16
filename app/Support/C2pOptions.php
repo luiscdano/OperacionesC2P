@@ -96,6 +96,15 @@ class C2pOptions
         ];
     }
 
+    public static function activityEvent(): array
+    {
+        return [
+            'created' => 'Creado',
+            'updated' => 'Actualizado',
+            'deleted' => 'Eliminado',
+        ];
+    }
+
     public static function label(array $options, ?string $state): string
     {
         return $options[$state] ?? $state ?? '-';
