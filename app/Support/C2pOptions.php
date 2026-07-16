@@ -96,6 +96,16 @@ class C2pOptions
         ];
     }
 
+    public static function academicResultStatus(): array
+    {
+        return [
+            'pending' => 'Pendiente',
+            'passed' => 'Aprobado',
+            'failed' => 'Reprobado',
+            'review' => 'En revisión',
+        ];
+    }
+
     public static function label(array $options, ?string $state): string
     {
         return $options[$state] ?? $state ?? '-';
@@ -104,10 +114,10 @@ class C2pOptions
     public static function statusColor(?string $state): string
     {
         return match ($state) {
-            'active', 'received', 'complete', 'completed' => 'success',
-            'pending', 'quoted', 'partial', 'paused' => 'warning',
+            'active', 'received', 'complete', 'completed', 'passed' => 'success',
+            'pending', 'quoted', 'partial', 'paused', 'review' => 'warning',
             'ordered', 'in_purchase', 'in_progress', 'approved' => 'info',
-            'urgent', 'cancelled' => 'danger',
+            'urgent', 'cancelled', 'failed' => 'danger',
             default => 'gray',
         };
     }

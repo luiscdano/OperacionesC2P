@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\AcademicResult;
+use App\Models\AcademicSubject;
 use App\Models\Delivery;
 use App\Models\Discipline;
 use App\Models\Material;
@@ -289,5 +291,61 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Validar requerimientos antes de continuar compras.',
             ],
         );
+
+        $academicSubjects = collect([
+            [
+                'code' => 'MAT-101',
+                'name' => 'Matemática Aplicada',
+                'area' => 'Ciencias',
+                'level' => 'Básico',
+                'teacher_name' => 'Laura Peña',
+                'credits' => 4,
+            ],
+            [
+                'code' => 'LOG-201',
+                'name' => 'Lógica de Programación',
+                'area' => 'Tecnología',
+                'level' => 'Intermedio',
+                'teacher_name' => 'Carlos Mejía',
+                'credits' => 3,
+            ],
+            [
+                'code' => 'COM-110',
+                'name' => 'Comunicación Profesional',
+                'area' => 'Humanidades',
+                'level' => 'Básico',
+                'teacher_name' => 'Ana Ruiz',
+                'credits' => 2,
+            ],
+        ])->mapWithKeys(fn (array $data): array => [
+            $data['code'] => AcademicSubject::updateOrCreate(
+                ['code' => $data['code']],
+                [
+                    ...$data,
+                    'status' => 'active',
+                    'description' => 'Materia demo para validar la gestión académica.',
+                ],
+            ),
+        ]);
+
+        collect([
+            ['subject' => 'MAT-101', 'student_name' => 'Estudiante Demo 01', 'evaluation_name' => 'Parcial 1', 'score' => 86, 'status' => 'passed', 'days_ago' => 5],
+            ['subject' => 'MAT-101', 'student_name' => 'Estudiante Demo 02', 'evaluation_name' => 'Parcial 1', 'score' => 61, 'status' => 'review', 'days_ago' => 4],
+            ['subject' => 'LOG-201', 'student_name' => 'Estudiante Demo 03', 'evaluation_name' => 'Proyecto práctico', 'score' => 94, 'status' => 'passed', 'days_ago' => 2],
+            ['subject' => 'COM-110', 'student_name' => 'Estudiante Demo 04', 'evaluation_name' => 'Ensayo final', 'score' => 58, 'status' => 'failed', 'days_ago' => 1],
+        ])->each(fn (array $data): AcademicResult => AcademicResult::updateOrCreate(
+            [
+                'academic_subject_id' => $academicSubjects[$data['subject']]->id,
+                'student_name' => $data['student_name'],
+                'evaluation_name' => $data['evaluation_name'],
+            ],
+            [
+                'score' => $data['score'],
+                'max_score' => 100,
+                'status' => $data['status'],
+                'evaluated_at' => now()->subDays($data['days_ago'])->toDateString(),
+                'notes' => 'Resultado demo para validar filtros y estados académicos.',
+            ],
+        ));
     }
 }
